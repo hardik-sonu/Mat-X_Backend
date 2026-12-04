@@ -36,9 +36,7 @@ def main():
         df[TARGET] / df["tensile_strength"].replace(0, np.nan)
     )
     anomaly_mask = (
-        df["grade_id"].astype(str).isin(
-            ["EMK0319", "EMK0320", "EMK0321"]
-        )
+        df["YS_UTS_ratio"].notna()
         & (df["YS_UTS_ratio"] < 0.03)
     )
     excluded = df.loc[anomaly_mask].copy()
